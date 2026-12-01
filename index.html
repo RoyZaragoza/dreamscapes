@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="DREAMSCAPES — Roy Zaragoza, Owner. Landscaping, hardscape, French drains, outdoor kitchens and more. Call Roy (757) 981-1226 or José (757) 272-4619. View the work gallery." />
+    <link rel="icon" href="data:," />
+    <title>DREAMSCAPES Business Card</title>
+    <style>
+      :root {
+        --bg: #f4efe6;
+        --bg-glow: #fdfaf3;
+        --text: #1c1a15;
+        --muted: #6d6455;
+        --gold: #a07d1c;
+        --gold-bright: #c9a227;
+        --btn-bg: #ffffff;
+        --btn-border: #d8cdb4;
+        --btn-text: #1c1a15;
+        --shadow: rgba(60, 48, 10, 0.28);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0d0c;
+          --bg-glow: #1a1812;
+          --text: #f2ead8;
+          --muted: #a89a7d;
+          --gold: #d4af37;
+          --gold-bright: #e8c95c;
+          --btn-bg: #1b1a16;
+          --btn-border: #4a4230;
+          --btn-text: #f2ead8;
+          --shadow: rgba(0, 0, 0, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(120% 90% at 50% 0%, var(--bg-glow) 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 18px 36px;
+      }
+      main {
+        width: 100%;
+        max-width: 540px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hint {
+        margin: 0 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .hint strong { color: var(--gold); font-weight: 600; }
+
+      /* --- 3D flip card (same approach as the chat widget) --- */
+      .scene {
+        width: 100%;
+        perspective: 1400px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
+      }
+      .scene:focus-visible .flipper { outline: 2px solid var(--gold-bright); outline-offset: 6px; border-radius: 16px; }
+      .flipper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 855 / 712;
+        transform-style: preserve-3d;
+        transition: transform 0.75s cubic-bezier(0.35, 0.15, 0.2, 1);
+      }
+      .flipper.flipped { transform: rotateY(180deg); }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 18px 44px var(--shadow), 0 4px 12px var(--shadow);
+        background: #0a0a0a;
+      }
+      .face.back { transform: rotateY(180deg); }
+      .face img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flipper { transition: none; }
+      }
+
+      .card-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .side-label {
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .flip-btn {
+        min-height: 44px;
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .flip-btn:hover, .flip-btn:active {
+        background: var(--gold);
+        color: #141310;
+      }
+
+      .divider {
+        width: 54px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.55;
+        margin: 30px 0 20px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+      }
+      .actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.15s ease;
+      }
+      .actions a:hover { border-color: var(--gold-bright); }
+      .actions a:active { transform: scale(0.97); }
+      .actions svg { flex: none; }
+      .tagline {
+        margin: 22px 0 0;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* --- Gallery --- */
+      .gallery-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 54px;
+        margin-top: 14px;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #141310;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .gallery-btn:hover { background: var(--gold-bright); }
+      .gallery-btn:active { transform: scale(0.98); }
+      .call-note {
+        margin: 12px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .gallery-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: var(--bg);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 22px 18px 40px;
+        display: none;
+      }
+      .gallery-overlay.open { display: block; }
+      .gallery-inner { max-width: 720px; margin: 0 auto; }
+      .gallery-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+      .gallery-head h2 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+      }
+      .gallery-head h2 span { color: var(--gold); }
+      .gallery-sub {
+        margin: 0 0 20px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .close-btn {
+        flex: none;
+        min-height: 44px;
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .close-btn:hover { background: var(--gold); color: #141310; }
+      .album-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 480px) {
+        .album-grid { grid-template-columns: 1fr; }
+      }
+      .album-item {
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        border-radius: 14px;
+        padding: 18px 16px;
+        min-height: 118px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 4px;
+      }
+      .album-item .album-icon { color: var(--gold); margin-bottom: auto; }
+      .album-item strong { font-size: 15.5px; }
+      .album-item span { font-size: 13px; color: var(--muted); }
+      /* --- Featured project: before / after --- */
+      .project {
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        border-radius: 16px;
+        padding: 20px 16px 16px;
+        margin-bottom: 26px;
+      }
+      .project-kicker {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .project h3 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .project-desc {
+        margin: 0 0 4px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .ba-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 18px 0 10px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .ba-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--btn-border);
+      }
+      .ba-label .ba-count { color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+      .ba-label.before { color: #b3543f; }
+      .ba-label.after { color: var(--gold); }
+      .ba-label.later { color: #4e7d3a; }
+      .ba-label.night { color: #46689c; }
+      @media (prefers-color-scheme: dark) {
+        .ba-label.before { color: #e08a76; }
+        .ba-label.later { color: #9cc184; }
+        .ba-label.night { color: #93b4e0; }
+      }
+      /* --- Video block --- */
+      .video-frame {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+        max-width: 340px;
+        margin: 14px auto 4px;
+      }
+      .video-frame video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 576 / 1024;
+        object-fit: cover;
+        background: #000;
+      }
+      .video-frame.wide { max-width: 600px; }
+      .video-frame.wide video { aspect-ratio: 848 / 480; }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .photo-grid figure {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #111;
+      }
+      .photo-grid figure.wide { grid-column: 1 / -1; }
+      .photo-grid button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+      .photo-grid img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .photo-grid figure.tall img { aspect-ratio: 3 / 4; }
+      .photo-grid figure.wide img { aspect-ratio: 16 / 10; }
+      .more-head {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      /* --- Lightbox --- */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(8, 8, 6, 0.94);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        gap: 14px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img {
+        max-width: 100%;
+        max-height: calc(100dvh - 150px);
+        object-fit: contain;
+        border-radius: 10px;
+      }
+      .lightbox-cap {
+        margin: 0;
+        color: #f2ead8;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-align: center;
+      }
+      .lightbox-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .lightbox-bar button {
+        min-height: 44px;
+        border: 1px solid #d4af37;
+        background: transparent;
+        color: #e8c95c;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .lightbox-bar button:hover { background: #d4af37; color: #141310; }
+      .gallery-calls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .gallery-calls a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .gallery-calls a:hover { border-color: var(--gold-bright); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="hint">Tap the card to <strong>flip it</strong> and see the services on the back.</p>
+
+      <div class="scene" id="scene" role="button" tabindex="0" aria-label="Flip the business card">
+        <div class="flipper" id="flipper">
+          <div class="face front">
+            <img src="assets/card-front.webp" alt="Front of Roy Zaragoza's DREAMSCAPES business card: Roy Zaragoza, Owner, phone (757) 981-1226, royzaragoza.84@gmail.com, jrdreamscapes.com" />
+          </div>
+          <div class="face back">
+            <img src="assets/card-back.webp" alt="Back of the DREAMSCAPES business card listing services: Landscaping, Hardscape, French Drains, Outdoor Kitchens, LED Landscape Lights, New Installations, General Clean Ups, Gravel Installation, Masonry Repair. Phone (757) 981-1226." />
+          </div>
+        </div>
+      </div>
+
+      <div class="card-bar">
+        <span class="side-label" id="side-label">Front — Roy Zaragoza</span>
+        <button class="flip-btn" id="flip-btn" type="button">Flip card</button>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <nav class="actions" aria-label="Contact DREAMSCAPES">
+        <a href="tel:+17579811226">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Roy — (757) 981-1226
+        </a>
+        <a href="tel:+17572724619">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call José — (757) 272-4619
+        </a>
+        <a href="mailto:royzaragoza.84@gmail.com">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Email Roy
+        </a>
+        <a href="https://jrdreamscapes.com" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          jrdreamscapes.com
+        </a>
+      </nav>
+
+      <button class="gallery-btn" id="gallery-open" type="button" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        View Our Work — Photo Gallery
+      </button>
+      <p class="call-note">Tap to call Roy or his partner José right from here.</p>
+
+      <p class="tagline">Landscaping • Design • Build • Maintain</p>
+    </main>
+
+    <!-- Work gallery / album -->
+    <div class="gallery-overlay" id="gallery" role="dialog" aria-modal="true" aria-labelledby="gallery-title" hidden>
+      <div class="gallery-inner">
+        <div class="gallery-head">
+          <h2 id="gallery-title">Our Work <span>Gallery</span></h2>
+          <button class="close-btn" id="gallery-close" type="button">✕ Close</button>
+        </div>
+        <p class="gallery-sub">Real DREAMSCAPES jobs, before and after. Tap any photo to see it full-screen. More projects are being added to the album.</p>
+
+        <section class="project" aria-labelledby="project-1-title">
+          <p class="project-kicker">Project 1 — Before &amp; After</p>
+          <h3 id="project-1-title">Paver Patio</h3>
+          <p class="project-desc">The old, worn wooden deck came out and a leaf-covered yard went with it. In its place: a large new light-gray paver patio with a curved edge and dark border, finished with fresh dark soil around it.</p>
+
+          <p class="ba-label before">Before <span class="ba-count">2 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="paver-patio" data-full="assets/patio-before-1.jpg" data-cap="Paver Patio — Before (1 of 2)" aria-label="View photo: Paver Patio — Before (1 of 2)">
+                <img src="assets/patio-before-1.jpg" alt="Before: worn wooden deck behind a white house with a sunroom, leaf-covered yard in front" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="paver-patio" data-full="assets/patio-before-2.jpg" data-cap="Paver Patio — Before (2 of 2)" aria-label="View photo: Paver Patio — Before (2 of 2)">
+                <img src="assets/patio-before-2.jpg" alt="Before: view toward the sunroom past overgrown bushes and trees, with the old deck beyond" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">After <span class="ba-count">3 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="paver-patio" data-full="assets/patio-after-1.jpg" data-cap="Paver Patio — After (1 of 3)" aria-label="View photo: Paver Patio — After (1 of 3)">
+                <img src="assets/patio-after-1.jpg" alt="After: new light-gray paver patio with curved edge and dark border in front of the sunroom, fresh dark soil around it" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="paver-patio" data-full="assets/patio-after-2.jpg" data-cap="Paver Patio — After (2 of 3)" aria-label="View photo: Paver Patio — After (2 of 3)">
+                <img src="assets/patio-after-2.jpg" alt="After: the new paver patio seen from beside the house, past the flowering bush and trees" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="paver-patio" data-full="assets/patio-after-3.jpg" data-cap="Paver Patio — After (3 of 3)" aria-label="View photo: Paver Patio — After (3 of 3)">
+                <img src="assets/patio-after-3.jpg" alt="After: wide view of the finished paver patio with its curved dark border behind the house and sunroom" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="project-2-title">
+          <p class="project-kicker">Project 2 — Before &amp; After</p>
+          <h3 id="project-2-title">Fire Pit Patio</h3>
+          <p class="project-desc">A grass backyard with a stone fire pit sitting on white gravel and an old wooden deck by the house. Now the fire pit sits in a round gray paver patio with three turquoise chairs, and a rectangular paver patio by the house holds the outdoor furniture.</p>
+
+          <p class="ba-label before">Before <span class="ba-count">1 photo</span></p>
+          <div class="photo-grid">
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="fire-pit-patio" data-full="assets/firepit-before-1.jpg" data-cap="Fire Pit Patio — Before (1 of 1)" aria-label="View photo: Fire Pit Patio — Before (1 of 1)">
+                <img src="assets/firepit-before-1.jpg" alt="Before: grass backyard with a stone fire pit on white gravel and an old wooden deck by the house" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">After <span class="ba-count">3 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-patio" data-full="assets/firepit-after-1.jpg" data-cap="Fire Pit Patio — After (1 of 3)" aria-label="View photo: Fire Pit Patio — After (1 of 3)">
+                <img src="assets/firepit-after-1.jpg" alt="After: wide view of the round paver patio around the stone fire pit with turquoise chairs, and the new paver patio by the house" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-patio" data-full="assets/firepit-after-2.jpg" data-cap="Fire Pit Patio — After (2 of 3)" aria-label="View photo: Fire Pit Patio — After (2 of 3)">
+                <img src="assets/firepit-after-2.jpg" alt="After: close view of the round gray paver patio around the stone fire pit with three turquoise chairs" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="fire-pit-patio" data-full="assets/firepit-after-3.jpg" data-cap="Fire Pit Patio — After (3 of 3)" aria-label="View photo: Fire Pit Patio — After (3 of 3)">
+                <img src="assets/firepit-after-3.jpg" alt="After: the rectangular paver patio by the house with outdoor furniture and a closed umbrella" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="project-3-title">
+          <p class="project-kicker">Project 3 — Antes, Después y Más Después</p>
+          <h3 id="project-3-title">Fire Pit Patio y Jardín</h3>
+          <p class="project-desc">This one has three stages. First the dirt yard under construction, torn up and graded by machine. Then the finished work: a round stone fire pit on a brown paver patio, a stepping-stone walkway, mulch beds and a new wood fence. And later still, the yard all grown in — green grass, plants and flowers, string lights, and the patio set up for a party.</p>
+
+          <p class="ba-label before">Antes / Durante <span class="ba-count">2 photos</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-during-1.jpg" data-cap="Fire Pit Patio y Jardín — Antes / Durante (1 of 2)" aria-label="View photo: Fire Pit Patio y Jardín — Antes / Durante (1 of 2)">
+                <img src="assets/garden-during-1.jpg" alt="During: dirt yard under construction seen from the orange excavator, the light-blue house with its screened porch behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-during-2.jpg" data-cap="Fire Pit Patio y Jardín — Antes / Durante (2 of 2)" aria-label="View photo: Fire Pit Patio y Jardín — Antes / Durante (2 of 2)">
+                <img src="assets/garden-during-2.jpg" alt="During: broken pavers piled up in the dirt yard beside the orange excavator arm and a traffic cone" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">Después <span class="ba-count">3 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-after-1.jpg" data-cap="Fire Pit Patio y Jardín — Después (1 of 3)" aria-label="View photo: Fire Pit Patio y Jardín — Después (1 of 3)">
+                <img src="assets/garden-after-1.jpg" alt="After: round stone fire pit on the new brown paver patio, stepping-stone walkway and a dark mulch bed along the new wood fence, blue shed in the back" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-after-2.jpg" data-cap="Fire Pit Patio y Jardín — Después (2 of 3)" aria-label="View photo: Fire Pit Patio y Jardín — Después (2 of 3)">
+                <img src="assets/garden-after-2.jpg" alt="After: the finished fire pit patio and stepping-stone path seen from a lower angle, blue shed and wood fence behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-after-3.jpg" data-cap="Fire Pit Patio y Jardín — Después (3 of 3)" aria-label="View photo: Fire Pit Patio y Jardín — Después (3 of 3)">
+                <img src="assets/garden-after-3.jpg" alt="After: paver walkway running along the new wood fence with gravel and mulch beds, brick chimney on the light-blue house" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label later">Más después <span class="ba-count">4 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-later-1.jpg" data-cap="Fire Pit Patio y Jardín — Más después (1 of 4)" aria-label="View photo: Fire Pit Patio y Jardín — Más después (1 of 4)">
+                <img src="assets/garden-later-1.jpg" alt="Later: the finished yard with green grass, string lights, Adirondack chairs and the patio set with tables and chairs for a party in front of the screened porch" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-later-2.jpg" data-cap="Fire Pit Patio y Jardín — Más después (2 of 4)" aria-label="View photo: Fire Pit Patio y Jardín — Más después (2 of 4)">
+                <img src="assets/garden-later-2.jpg" alt="Later: view across the green lawn to the blue shed, with blue cocktail tables, chairs and string lights overhead" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-later-3.jpg" data-cap="Fire Pit Patio y Jardín — Más después (3 of 4)" aria-label="View photo: Fire Pit Patio y Jardín — Más después (3 of 4)">
+                <img src="assets/garden-later-3.jpg" alt="Later: close view of the paver patio set for a party — tables with white cloths, blue cocktail tables and potted plants around the fire pit" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="fire-pit-garden" data-full="assets/garden-later-4.jpg" data-cap="Fire Pit Patio y Jardín — Más después (4 of 4)" aria-label="View photo: Fire Pit Patio y Jardín — Más después (4 of 4)">
+                <img src="assets/garden-later-4.jpg" alt="Later: looking down the stepping-stone path through the mulch beds and flowers toward the house and the party setup" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="video-1-title">
+          <p class="project-kicker">Video — Start to Finish</p>
+          <h3 id="video-1-title">Patio Circular — Video</h3>
+          <p class="project-desc">Watch a backyard go from circles spray-painted on the grass to the finished job: sod removal, dirt grading, gravel base, then a big circular paver patio in two overlapping circles with a stone fire pit in the middle.</p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/patio-circular-video.mp4" aria-label="Video: a circular paver patio with a stone fire pit, built from start to finish"></video>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="video-2-title">
+          <p class="project-kicker">Video — Antes y Después</p>
+          <h3 id="video-2-title">Outdoor Kitchen y Fire Pit — Video</h3>
+          <p class="project-desc">This job started as a bare sand lot, completely empty. The second video walks the finished work: a paver walkway with a brown border, a round stone fire pit with cobble-stone inlay rings, a curved stone seating wall, a large paver patio, and an outdoor kitchen with a stainless Bull grill under a wood pergola.</p>
+
+          <p class="ba-label before">Antes <span class="ba-count">video · 0:08</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/kitchen-before-video.mp4" aria-label="Video — Antes: a bare sand and dirt lot, empty, before any work"></video>
+          </div>
+
+          <p class="ba-label after">Después <span class="ba-count">video · 0:36</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/kitchen-after-video.mp4" aria-label="Video — Después: walkthrough of the finished paver walkway, round stone fire pit, curved seating wall, large paver patio and outdoor kitchen with a stainless Bull grill under a wood pergola"></video>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="project-4-title">
+          <p class="project-kicker">Project 4 — Construcción y Terminado</p>
+          <h3 id="project-4-title">Patio con Fire Pit y Banca</h3>
+          <p class="project-desc">A big paver patio going in behind a tan house with a screened porch — pavers half-laid, stacks of block, wheelbarrow and leaf blower still on the job — and the finished result: a round stone fire pit inside a dark paver border circle, a curved stone seating wall with pillars, river rock and evergreens around it.</p>
+
+          <p class="ba-label before">Durante la construcción <span class="ba-count">2 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-during-1.jpg" data-cap="Patio con Fire Pit y Banca — Durante la construcción (1 of 2)" aria-label="View photo: Patio con Fire Pit y Banca — Durante la construcción (1 of 2)">
+                <img src="assets/banca-during-1.jpg" alt="During: the large paver patio half-laid beside the tan house with its screened porch, a leaf blower in the foreground, a wheelbarrow and stacks of pavers by the white vinyl fence" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-during-2.jpg" data-cap="Patio con Fire Pit y Banca — Durante la construcción (2 of 2)" aria-label="View photo: Patio con Fire Pit y Banca — Durante la construcción (2 of 2)">
+                <img src="assets/banca-during-2.jpg" alt="During: the paver patio with its dark border nearly laid along the tan house, the fire pit ring set in place but unfinished, stacks of pavers in front" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">Terminado <span class="ba-count">4 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-after-1.jpg" data-cap="Patio con Fire Pit y Banca — Terminado (1 of 4)" aria-label="View photo: Patio con Fire Pit y Banca — Terminado (1 of 4)">
+                <img src="assets/banca-after-1.jpg" alt="Finished: the round stone fire pit inside its dark paver border circle, the curved stone seating wall with pillars in front, tan house behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-after-2.jpg" data-cap="Patio con Fire Pit y Banca — Terminado (2 of 4)" aria-label="View photo: Patio con Fire Pit y Banca — Terminado (2 of 4)">
+                <img src="assets/banca-after-2.jpg" alt="Finished: view from the porch steps over the big paver patio to the fire pit and its dark border circle, the curved seating wall, river rock and an evergreen at the side" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-after-3.jpg" data-cap="Patio con Fire Pit y Banca — Terminado (3 of 4)" aria-label="View photo: Patio con Fire Pit y Banca — Terminado (3 of 4)">
+                <img src="assets/banca-after-3.jpg" alt="Finished: the fire pit and dark border circle seen from the steps, curved seating wall with a pillar, river rock and evergreens alongside the patio" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="patio-banca" data-full="assets/banca-after-4.jpg" data-cap="Patio con Fire Pit y Banca — Terminado (4 of 4)" aria-label="View photo: Patio con Fire Pit y Banca — Terminado (4 of 4)">
+                <img src="assets/banca-after-4.jpg" alt="Finished: wide view across the paver patio to the fire pit and the curved seating wall with pillars, evergreens and the white vinyl fence behind" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="project-5-title">
+          <p class="project-kicker">Project 5 — De Día y de Noche</p>
+          <h3 id="project-5-title">Patio con LED Lights — Día y Noche</h3>
+          <p class="project-desc">The same patio by day and by night: a square stone fire pit, an L-shaped stone seating wall with pillars, and a large paver patio with a black border, with gravel beds and plants around it. By day you can spot the LED fixtures tucked under the wall caps; by night they light up the seating wall, the pillars, the trees and the path.</p>
+
+          <p class="ba-label after">De día <span class="ba-count">4 photos</span></p>
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-day-1.jpg" data-cap="Patio con LED Lights — De día (1 of 4)" aria-label="View photo: Patio con LED Lights — De día (1 of 4)">
+                <img src="assets/led-day-1.jpg" alt="Day: the square stone fire pit and L-shaped seating wall with pillars on the paver patio with black border, the LED fixtures under the wall caps off in daylight" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-day-2.jpg" data-cap="Patio con LED Lights — De día (2 of 4)" aria-label="View photo: Patio con LED Lights — De día (2 of 4)">
+                <img src="assets/led-day-2.jpg" alt="Day: wide view of the big paver patio with black border, square fire pit and seating wall beside the beige house, gravel beds and the white vinyl fence" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-day-3.jpg" data-cap="Patio con LED Lights — De día (3 of 4)" aria-label="View photo: Patio con LED Lights — De día (3 of 4)">
+                <img src="assets/led-day-3.jpg" alt="Day: the seating wall and pillars around the square fire pit from the other side, gravel bed with plants and stepping stones alongside the patio" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-day-4.jpg" data-cap="Patio con LED Lights — De día (4 of 4)" aria-label="View photo: Patio con LED Lights — De día (4 of 4)">
+                <img src="assets/led-day-4.jpg" alt="Day: view from the gravel bed, past a birdbath and a red chair, across the patio to the square fire pit and the seating wall" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label night">De noche <span class="ba-count">4 photos</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-night-1.jpg" data-cap="Patio con LED Lights — De noche (1 of 4)" aria-label="View photo: Patio con LED Lights — De noche (1 of 4)">
+                <img src="assets/led-night-1.jpg" alt="Night: the patio lit by its LED lights, glowing along the seating wall and pillars, with uplights washing the house and the trees" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-night-2.jpg" data-cap="Patio con LED Lights — De noche (2 of 4)" aria-label="View photo: Patio con LED Lights — De noche (2 of 4)">
+                <img src="assets/led-night-2.jpg" alt="Night: LED lights glowing under the seating-wall caps and on the pillars, the pavers lit warm against the dark yard and trees" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-night-3.jpg" data-cap="Patio con LED Lights — De noche (3 of 4)" aria-label="View photo: Patio con LED Lights — De noche (3 of 4)">
+                <img src="assets/led-night-3.jpg" alt="Night: wide dusk view of the lit patio and fire pit, LED lights running along the seating wall, the pillars and the path" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="patio-led" data-full="assets/led-night-4.jpg" data-cap="Patio con LED Lights — De noche (4 of 4)" aria-label="View photo: Patio con LED Lights — De noche (4 of 4)">
+                <img src="assets/led-night-4.jpg" alt="Night: path lights glowing in the gravel bed beside the house door, the lit patio and pool behind" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="randoms-title">
+          <p class="project-kicker">Randoms — De Todo un Poco</p>
+          <h3 id="randoms-title">Más Trabajos</h3>
+          <p class="project-desc">Random shots from other DREAMSCAPES jobs: patios going in, a finished outdoor kitchen and pergola by the pool, fire pits with seating walls, and a paver driveway — plus a short video at the end of a patio being washed and sealed.</p>
+
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-1.jpg" data-cap="Más Trabajos (1 of 8)" aria-label="View photo: Más Trabajos (1 of 8)">
+                <img src="assets/random-1.jpg" alt="Curved gray paver patio going in next to a pool, a worker in an orange shirt standing on the unfinished edge, wheelbarrow and stacks of pavers around" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-2.jpg" data-cap="Más Trabajos (2 of 8)" aria-label="View photo: Más Trabajos (2 of 8)">
+                <img src="assets/random-2.jpg" alt="Large paver patio under construction, two workers standing on the finished section, a DREAMSCAPES sign set on the patio" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-3.jpg" data-cap="Más Trabajos (3 of 8)" aria-label="View photo: Más Trabajos (3 of 8)">
+                <img src="assets/random-3.jpg" alt="Finished outdoor kitchen under a wood pergola with a ceiling fan: stone grill station with a stainless grill and fridge on a tan paver patio by a white fence" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-4.jpg" data-cap="Más Trabajos (4 of 8)" aria-label="View photo: Más Trabajos (4 of 8)">
+                <img src="assets/random-4.jpg" alt="Octagonal stone fire pit on gravel in front of a wood pergola, the pool and a second pergola with the outdoor kitchen behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-5.jpg" data-cap="Más Trabajos (5 of 8)" aria-label="View photo: Más Trabajos (5 of 8)">
+                <img src="assets/random-5.jpg" alt="Small brown paver patio with a square fire pit and an L-shaped seating wall against a wooden fence" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-6.jpg" data-cap="Más Trabajos (6 of 8)" aria-label="View photo: Más Trabajos (6 of 8)">
+                <img src="assets/random-6.jpg" alt="A silver SUV parked on a new gray paver driveway with a dark border, in front of a garage" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-7.jpg" data-cap="Más Trabajos (7 of 8)" aria-label="View photo: Más Trabajos (7 of 8)">
+                <img src="assets/random-7.jpg" alt="Square fire pit with an L-shaped seating wall on a paver patio, gravel beds and a big tree at the side" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-trabajos" data-full="assets/random-8.jpg" data-cap="Más Trabajos (8 of 8)" aria-label="View photo: Más Trabajos (8 of 8)">
+                <img src="assets/random-8.jpg" alt="Large gray paver patio with a square fire pit, an L-shaped seating wall and a diamond paver inlay, woods behind" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">Video <span class="ba-count">0:37</span></p>
+          <div class="video-frame wide">
+            <video controls playsinline preload="metadata" src="assets/random-sealing-video.mp4" aria-label="Video: a worker washing and sealing a brown paver patio with a square fire pit, gravel beds and plants around it"></video>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="mas-patios-title">
+          <p class="project-kicker">Más Fotos</p>
+          <h3 id="mas-patios-title">Más Patios</h3>
+          <p class="project-desc">More finished patios — fire pits, a circular medallion, seating walls and an outdoor kitchen. The last three photos are one side-yard job: the two before shots and the finished circular patio.</p>
+
+          <div class="photo-grid">
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-1.jpg" data-cap="Más Patios (1 of 10)" aria-label="View photo: Más Patios (1 of 10)">
+                <img src="assets/mas-1.jpg" alt="Tan paver patio with a dark border and a round stone fire pit beside a brick house with wooden stairs, bare dirt still around the patio" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-2.jpg" data-cap="Más Patios (2 of 10)" aria-label="View photo: Más Patios (2 of 10)">
+                <img src="assets/mas-2.jpg" alt="Circular paver patio with a dark border in front of a screened porch, river rock beds and stepping stones alongside" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-3.jpg" data-cap="Más Patios (3 of 10)" aria-label="View photo: Más Patios (3 of 10)">
+                <img src="assets/mas-3.jpg" alt="Large light paver patio with a curved dark border in front of a brick house with a sunroom and brick steps" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-4.jpg" data-cap="Más Patios (4 of 10)" aria-label="View photo: Más Patios (4 of 10)">
+                <img src="assets/mas-4.jpg" alt="Paver patio with an orange-tan border and a circular medallion below white deck stairs, fresh dark dirt around it" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-5.jpg" data-cap="Más Patios (5 of 10)" aria-label="View photo: Más Patios (5 of 10)">
+                <img src="assets/mas-5.jpg" alt="The same patio seen from above the deck, showing the circular medallion and the orange-tan border" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-6.jpg" data-cap="Más Patios (6 of 10)" aria-label="View photo: Más Patios (6 of 10)">
+                <img src="assets/mas-6.jpg" alt="Paver patio with a rectangular fire pit and an L-shaped seating wall with pillars, white deck and gray house behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-7.jpg" data-cap="Más Patios (7 of 10)" aria-label="View photo: Más Patios (7 of 10)">
+                <img src="assets/mas-7.jpg" alt="Outdoor kitchen grill wall in black and gray block with a stainless Bull grill on a light paver patio, brick apartment buildings behind, sand still around the patio" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label before">Antes <span class="ba-count">2 photos</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-8.jpg" data-cap="Más Patios — Antes (8 of 10)" aria-label="View photo: Más Patios — Antes (8 of 10)">
+                <img src="assets/mas-8.jpg" alt="Before: a messy, leaf-covered side yard with a shovel and a wooden post, white house on one side and a wooden fence on the other" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-9.jpg" data-cap="Más Patios — Antes (9 of 10)" aria-label="View photo: Más Patios — Antes (9 of 10)">
+                <img src="assets/mas-9.jpg" alt="Before: the same side yard cleared to dirt and gravel, the patio outline marked in green spray paint" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">Después <span class="ba-count">1 photo</span></p>
+          <div class="photo-grid">
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="mas-patios" data-full="assets/mas-10.jpg" data-cap="Más Patios — Después (10 of 10)" aria-label="View photo: Más Patios — Después (10 of 10)">
+                <img src="assets/mas-10.jpg" alt="After: the finished circular paver patio with a dark border, river rock beds, plants and a stone seating wall along the wooden fence" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="limpiezas-title">
+          <p class="project-kicker">Landscaping — Instalaciones y Limpiezas</p>
+          <h3 id="limpiezas-title">Instalaciones y Limpiezas</h3>
+          <p class="project-desc">Landscaping installs and cleanups: fresh mulch beds, river-rock borders, new shrubs and planting, and overgrown beds cleaned up — several of them shown as before-and-after collages.</p>
+
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-1.jpg" data-cap="Instalaciones y Limpiezas (1 of 12)" aria-label="View photo: Instalaciones y Limpiezas (1 of 12)">
+                <img src="assets/limp-1.jpg" alt="Fresh dark mulch beds with a river-rock border and trimmed shrubs in front of a house with red shutters" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-2.jpg" data-cap="Instalaciones y Limpiezas (2 of 12)" aria-label="View photo: Instalaciones y Limpiezas (2 of 12)">
+                <img src="assets/limp-2.jpg" alt="Commercial landscaping by the road: a brick building, red flowers, a river-rock bed and trimmed hedges" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-3.jpg" data-cap="Instalaciones y Limpiezas (3 of 12)" aria-label="View photo: Instalaciones y Limpiezas (3 of 12)">
+                <img src="assets/limp-3.jpg" alt="Before-and-after collage: shrubs in pots being planted at a neighborhood entrance, and the finished bed with a river-rock border" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-4.jpg" data-cap="Instalaciones y Limpiezas (4 of 12)" aria-label="View photo: Instalaciones y Limpiezas (4 of 12)">
+                <img src="assets/limp-4.jpg" alt="Before-and-after collage: black mulch beds with new shrubs and stepping stones in front of a white house" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-5.jpg" data-cap="Instalaciones y Limpiezas (5 of 12)" aria-label="View photo: Instalaciones y Limpiezas (5 of 12)">
+                <img src="assets/limp-5.jpg" alt="Before-and-after collage: a black mulch bed under a tree with a river-rock edge, and an inset of the same bed before, leafy and messy" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-6.jpg" data-cap="Instalaciones y Limpiezas (6 of 12)" aria-label="View photo: Instalaciones y Limpiezas (6 of 12)">
+                <img src="assets/limp-6.jpg" alt="Before-and-after collage: a front yard before with patchy grass, and after with fresh black mulch beds, a tree ring and colorful chairs" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-7.jpg" data-cap="Instalaciones y Limpiezas (7 of 12)" aria-label="View photo: Instalaciones y Limpiezas (7 of 12)">
+                <img src="assets/limp-7.jpg" alt="White house with a fresh black mulch bed, a camellia with red flowers and trimmed shrubs" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-8.jpg" data-cap="Instalaciones y Limpiezas (8 of 12)" aria-label="View photo: Instalaciones y Limpiezas (8 of 12)">
+                <img src="assets/limp-8.jpg" alt="Before-and-after collage: an overgrown ivy bed on top, the cleaned black mulch bed below" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-9.jpg" data-cap="Instalaciones y Limpiezas (9 of 12)" aria-label="View photo: Instalaciones y Limpiezas (9 of 12)">
+                <img src="assets/limp-9.jpg" alt="Before-and-after collage: an overgrown bed on top, trimmed shrubs with fresh black mulch below" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-10.jpg" data-cap="Instalaciones y Limpiezas (10 of 12)" aria-label="View photo: Instalaciones y Limpiezas (10 of 12)">
+                <img src="assets/limp-10.jpg" alt="Before-and-after collage: an overgrown bed on top, the cleaned black mulch bed below" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-11.jpg" data-cap="Instalaciones y Limpiezas (11 of 12)" aria-label="View photo: Instalaciones y Limpiezas (11 of 12)">
+                <img src="assets/limp-11.jpg" alt="Waterfront house with fresh black mulch beds around a rock waterfall and pond feature, a wheelbarrow on the lawn" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="instalaciones-limpiezas" data-full="assets/limp-12.jpg" data-cap="Instalaciones y Limpiezas (12 of 12)" aria-label="View photo: Instalaciones y Limpiezas (12 of 12)">
+                <img src="assets/limp-12.jpg" alt="Brick house entrance with fresh black mulch beds, a river-rock border along the walkway, and red and yellow mums by the steps" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="playground-title">
+          <p class="project-kicker">Landscaping — Playground</p>
+          <h3 id="playground-title">Playground: Timbers y Mulch</h3>
+          <p class="project-desc">A backyard playground set — green tube slide, swings and a straight slide — set on fresh brown mulch inside a new timber border, raked level and finished clean.</p>
+
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="playground-timbers" data-full="assets/playground-1.jpg" data-cap="Playground: Timbers y Mulch (1 of 2)" aria-label="View photo: Playground: Timbers y Mulch (1 of 2)">
+                <img src="assets/playground-1.jpg" alt="Playground set with a green tube slide and swings on fresh brown mulch inside a timber border, a worker raking at the edge" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="playground-timbers" data-full="assets/playground-2.jpg" data-cap="Playground: Timbers y Mulch (2 of 2)" aria-label="View photo: Playground: Timbers y Mulch (2 of 2)">
+                <img src="assets/playground-2.jpg" alt="The same playground from the other angle, fresh brown mulch inside the timber border, a worker in an orange shirt in the yard behind" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="grava-title">
+          <p class="project-kicker">Landscaping — Grava</p>
+          <h3 id="grava-title">Grava con Timbers</h3>
+          <p class="project-desc">A large gray gravel driveway and parking area edged with timber borders, in front of a big house and its three-car garage — shown wide and up close.</p>
+
+          <div class="photo-grid">
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="grava-timbers" data-full="assets/grava-1.jpg" data-cap="Grava con Timbers (1 of 2)" aria-label="View photo: Grava con Timbers (1 of 2)">
+                <img src="assets/grava-1.jpg" alt="Large gray gravel driveway and parking area with timber borders, a big house and three-car garage behind under a bright blue sky" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="wide">
+              <button type="button" class="lb-open" data-group="grava-timbers" data-full="assets/grava-2.jpg" data-cap="Grava con Timbers (2 of 2)" aria-label="View photo: Grava con Timbers (2 of 2)">
+                <img src="assets/grava-2.jpg" alt="The same gravel area from a closer angle, timber border in the foreground, the garage and house behind, a worker in a blue shirt at the edge" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="drain-title">
+          <p class="project-kicker">Drainage — French Drain</p>
+          <h3 id="drain-title">French Drains</h3>
+          <p class="project-desc">A French drain going in along a fence line: trench dug and lined with black landscape fabric, corrugated pipe and a catch basin set in, then river rock filled in around the pipe. Finished, the gravel bed sits clean with just the catch basin grate showing. Below that, more French drain work: downspouts tied into PVC pipe, trenches cut by machine, fabric-wrapped pipe and river rock going in.</p>
+
+          <p class="ba-label before">Instalación <span class="ba-count">2 photos</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-1.jpg" data-cap="French Drains — Instalación (1 of 15)" aria-label="View photo: French Drains — Instalación (1 of 15)">
+                <img src="assets/drain-1.jpg" alt="French drain trench being dug along a fence, lined with black landscape fabric, black corrugated pipe and a catch basin with grate, workers installing it" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-2.jpg" data-cap="French Drains — Instalación (2 of 15)" aria-label="View photo: French Drains — Instalación (2 of 15)">
+                <img src="assets/drain-2.jpg" alt="The trench with landscape fabric and river rock filling in around the pipe, the catch basin grate in the middle" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label after">Terminado <span class="ba-count">1 photo</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-3.jpg" data-cap="French Drains — Terminado (3 of 15)" aria-label="View photo: French Drains — Terminado (3 of 15)">
+                <img src="assets/drain-3.jpg" alt="Finished: a clean gravel bed along the fence with just the catch basin grate visible in the middle" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label before">Más instalación <span class="ba-count">12 photos</span></p>
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-4.jpg" data-cap="French Drains — Más instalación (4 of 15)" aria-label="View photo: French Drains — Más instalación (4 of 15)">
+                <img src="assets/drain-4.jpg" alt="Gutter downspout connected to a white PVC Y-fitting, a trench being dug beside a brick house" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-5.jpg" data-cap="French Drains — Más instalación (5 of 15)" aria-label="View photo: French Drains — Más instalación (5 of 15)">
+                <img src="assets/drain-5.jpg" alt="A trencher machine digging a long trench through a yard between white fences" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-6.jpg" data-cap="French Drains — Más instalación (6 of 15)" aria-label="View photo: French Drains — Más instalación (6 of 15)">
+                <img src="assets/drain-6.jpg" alt="Close-up of a black corrugated pipe Y-junction in a gravel-filled trench, the joints taped" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-7.jpg" data-cap="French Drains — Más instalación (7 of 15)" aria-label="View photo: French Drains — Más instalación (7 of 15)">
+                <img src="assets/drain-7.jpg" alt="Black fabric-wrapped pipe laid on landscape fabric in a long trench, a worker with a shovel at the far end" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-8.jpg" data-cap="French Drains — Más instalación (8 of 15)" aria-label="View photo: French Drains — Más instalación (8 of 15)">
+                <img src="assets/drain-8.jpg" alt="Close-up of fabric-wrapped pipe with river rock around it in a muddy trench" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-9.jpg" data-cap="French Drains — Más instalación (9 of 15)" aria-label="View photo: French Drains — Más instalación (9 of 15)">
+                <img src="assets/drain-9.jpg" alt="Trenches lined with black fabric and filled with gravel where two runs meet, bare dirt yard around them" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-10.jpg" data-cap="French Drains — Más instalación (10 of 15)" aria-label="View photo: French Drains — Más instalación (10 of 15)">
+                <img src="assets/drain-10.jpg" alt="Close-up of fabric-wrapped pipe covered with large river rock in a muddy trench" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-11.jpg" data-cap="French Drains — Más instalación (11 of 15)" aria-label="View photo: French Drains — Más instalación (11 of 15)">
+                <img src="assets/drain-11.jpg" alt="Downspout connected through a black flexible elbow into a white PVC pipe running along a brick house" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-12.jpg" data-cap="French Drains — Más instalación (12 of 15)" aria-label="View photo: French Drains — Más instalación (12 of 15)">
+                <img src="assets/drain-12.jpg" alt="A long narrow trench dug through a front yard, a hose reel and white fence in the background" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-13.jpg" data-cap="French Drains — Más instalación (13 of 15)" aria-label="View photo: French Drains — Más instalación (13 of 15)">
+                <img src="assets/drain-13.jpg" alt="A trench lined with black fabric and filled with gravel beside a concrete driveway, a small loader beside it" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-14.jpg" data-cap="French Drains — Más instalación (14 of 15)" aria-label="View photo: French Drains — Más instalación (14 of 15)">
+                <img src="assets/drain-14.jpg" alt="Close-up of a green catch basin grate at the end of a gravel-filled French drain trench, river rock beside it, muddy ground" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="french-drains" data-full="assets/drain-15.jpg" data-cap="French Drains — Más instalación (15 of 15)" aria-label="View photo: French Drains — Más instalación (15 of 15)">
+                <img src="assets/drain-15.jpg" alt="Long gravel-filled French drain trench with the green catch basin grate at the end, a red-handled hammer and duct tape on the dirt beside it, river rock on the other side" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="sod-title">
+          <p class="project-kicker">Landscaping — Level Land &amp; Sod</p>
+          <h3 id="sod-title">Level Land and Sod Installation</h3>
+          <p class="project-desc">Land cleared, graded and leveled smooth, ready for new sod: street-side strips between the sidewalk and the curb, front yards and big backyards stripped down to fresh dark soil, worked by hand and by machine, and one lot cleared of a felled tree and brush before grading.</p>
+
+          <div class="photo-grid">
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-1.jpg" data-cap="Level Land and Sod Installation (1 of 10)" aria-label="View photo: Level Land and Sod Installation (1 of 10)">
+                <img src="assets/sod-1.jpg" alt="Street-side strip of bare leveled dark soil between the sidewalk and the curb, houses and parked cars behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-2.jpg" data-cap="Level Land and Sod Installation (2 of 10)" aria-label="View photo: Level Land and Sod Installation (2 of 10)">
+                <img src="assets/sod-2.jpg" alt="Backyard of bare leveled soil with a stepping-stone path, a white picket fence and a white house behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-3.jpg" data-cap="Level Land and Sod Installation (3 of 10)" aria-label="View photo: Level Land and Sod Installation (3 of 10)">
+                <img src="assets/sod-3.jpg" alt="Large bare leveled backyard with tire tracks, a two-story white house and a trampoline on the side" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-4.jpg" data-cap="Level Land and Sod Installation (4 of 10)" aria-label="View photo: Level Land and Sod Installation (4 of 10)">
+                <img src="assets/sod-4.jpg" alt="Corner of a yard with fresh dark soil leveled around a big tree, a wooden fence and a brick house behind" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-5.jpg" data-cap="Level Land and Sod Installation (5 of 10)" aria-label="View photo: Level Land and Sod Installation (5 of 10)">
+                <img src="assets/sod-5.jpg" alt="Front yard being leveled: a red compact loader, tire tracks in the dirt and a worker in a blue shirt, street sign visible in the back" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-6.jpg" data-cap="Level Land and Sod Installation (6 of 10)" aria-label="View photo: Level Land and Sod Installation (6 of 10)">
+                <img src="assets/sod-6.jpg" alt="Street-side strip of bare leveled dark soil between the sidewalk and the curb, a green car parked beside it" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-7.jpg" data-cap="Level Land and Sod Installation (7 of 10)" aria-label="View photo: Level Land and Sod Installation (7 of 10)">
+                <img src="assets/sod-7.jpg" alt="Sand and soil area with a felled tree and brush cleared, a white house in the background" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-8.jpg" data-cap="Level Land and Sod Installation (8 of 10)" aria-label="View photo: Level Land and Sod Installation (8 of 10)">
+                <img src="assets/sod-8.jpg" alt="Backyard covered in fresh dark leveled soil around big pine trees, a wooden fence and patio chairs in the back" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-9.jpg" data-cap="Level Land and Sod Installation (9 of 10)" aria-label="View photo: Level Land and Sod Installation (9 of 10)">
+                <img src="assets/sod-9.jpg" alt="Backyard of bare leveled soil with a stepping-stone path, a white picket fence, a blue trash bin and a white shed" loading="lazy" />
+              </button>
+            </figure>
+            <figure class="tall">
+              <button type="button" class="lb-open" data-group="level-land-sod" data-full="assets/sod-10.jpg" data-cap="Level Land and Sod Installation (10 of 10)" aria-label="View photo: Level Land and Sod Installation (10 of 10)">
+                <img src="assets/sod-10.jpg" alt="Large bare leveled yard with tire tracks, a trampoline on the left and stacks of pavers and trees in the back" loading="lazy" />
+              </button>
+            </figure>
+          </div>
+
+          <p class="ba-label before">Antes — video <span class="ba-count">video · 0:03</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/sod-before-video.mp4" aria-label="Video — Antes: bare dirt backyard before sod, brick house with shrubs"></video>
+          </div>
+
+          <p class="ba-label after">Después — video 1 <span class="ba-count">video · 0:09</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/sod-after-video-1.mp4" aria-label="Video — Después: walkthrough of the finished fresh green sod lawn, brick house, worker walking across it"></video>
+          </div>
+
+          <p class="ba-label after">Después — video 2 <span class="ba-count">video · 0:05</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="assets/sod-after-video-2.mp4" aria-label="Video — Después: fresh green sod lawn from another angle, brick house and wooden fence"></video>
+          </div>
+        </section>
+
+        <h3 class="more-head">More work</h3>
+        <div class="album-grid">
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>Paver Patios &amp; Hardscape</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>French Drains</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>Outdoor Kitchens</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>Walkways &amp; Retaining Walls</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>Landscaping &amp; Clean Ups</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+          <div class="album-item">
+            <svg class="album-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <strong>Gravel &amp; Masonry Repair</strong>
+            <span>Album — photos coming to this section</span>
+          </div>
+        </div>
+
+        <div class="gallery-calls">
+          <a href="tel:+17579811226">Call Roy — (757) 981-1226</a>
+          <a href="tel:+17572724619">Call José — (757) 272-4619</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer" hidden>
+      <img id="lightbox-img" src="assets/patio-before-1.jpg" alt="Paver Patio project photo" />
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+      <div class="lightbox-bar">
+        <button type="button" id="lightbox-prev">← Prev</button>
+        <button type="button" id="lightbox-close">✕ Close</button>
+        <button type="button" id="lightbox-next">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var flipped = false;
+        var flipper = document.getElementById('flipper');
+        var label = document.getElementById('side-label');
+        var btn = document.getElementById('flip-btn');
+        var scene = document.getElementById('scene');
+
+        function render() {
+          flipper.classList.toggle('flipped', flipped);
+          label.textContent = flipped ? 'Back — Services' : 'Front — Roy Zaragoza';
+          btn.textContent = flipped ? 'See front' : 'Flip card';
+          scene.setAttribute('aria-label', flipped ? 'Flip the business card back to the front' : 'Flip the business card to see the services');
+        }
+        function toggle() {
+          flipped = !flipped;
+          render();
+        }
+        scene.addEventListener('click', toggle);
+        scene.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggle();
+        });
+        render();
+
+        /* Gallery open / close */
+        var gallery = document.getElementById('gallery');
+        var openBtn = document.getElementById('gallery-open');
+        var closeBtn = document.getElementById('gallery-close');
+        function openGallery() {
+          gallery.hidden = false;
+          gallery.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          gallery.scrollTop = 0;
+          closeBtn.focus();
+        }
+        function closeGallery() {
+          gallery.classList.remove('open');
+          gallery.hidden = true;
+          document.body.style.overflow = '';
+          openBtn.focus();
+        }
+        openBtn.addEventListener('click', openGallery);
+        closeBtn.addEventListener('click', closeGallery);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !gallery.hidden && lightbox.hidden) closeGallery();
+        });
+
+        /* Lightbox for project photos (Before 1–2, then After 1–3) */
+        var lightbox = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        var lbCap = document.getElementById('lightbox-cap');
+        var lbClose = document.getElementById('lightbox-close');
+        var lbPrev = document.getElementById('lightbox-prev');
+        var lbNext = document.getElementById('lightbox-next');
+        var allLbButtons = Array.prototype.slice.call(document.querySelectorAll('.lb-open'));
+        var lbButtons = allLbButtons;
+        var lbIndex = 0;
+        var lastFocus = null;
+        function showPhoto(i) {
+          lbIndex = (i + lbButtons.length) % lbButtons.length;
+          var b = lbButtons[lbIndex];
+          lbImg.src = b.getAttribute('data-full');
+          lbImg.alt = b.querySelector('img').alt;
+          lbCap.textContent = b.getAttribute('data-cap');
+        }
+        function openLightbox(i, btn) {
+          lastFocus = btn;
+          lightbox.hidden = false;
+          lightbox.classList.add('open');
+          showPhoto(i);
+          lbClose.focus();
+        }
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          lightbox.hidden = true;
+          if (lastFocus) lastFocus.focus();
+        }
+        allLbButtons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var group = b.getAttribute('data-group');
+            lbButtons = allLbButtons.filter(function (x) { return x.getAttribute('data-group') === group; });
+            openLightbox(lbButtons.indexOf(b), b);
+          });
+        });
+        lbClose.addEventListener('click', closeLightbox);
+        lbPrev.addEventListener('click', function () { showPhoto(lbIndex - 1); });
+        lbNext.addEventListener('click', function () { showPhoto(lbIndex + 1); });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (lightbox.hidden) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1);
+          if (e.key === 'ArrowRight') showPhoto(lbIndex + 1);
+        });
+      })();
+    </script>
+  </body>
+</html>
